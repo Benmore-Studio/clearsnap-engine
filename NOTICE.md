@@ -2,7 +2,7 @@
 
 ## The engine binary
 
-`busytex.wasm` and `busytex.js` (served by clearsnap.dev at `engine.clearsnap.dev/v4/`) are built by
+`busytex.wasm` and `busytex.js` (served by clearsnap.dev at `engine.clearsnap.dev/v6/`) are built by
 `busytex-build/build.sh` from TeX Live 2025 (`texlive-source` tag `texlive-2025.0`), the busytex build recipe at
 commit `fbaaee98` of [SiglumProject/busytex](https://github.com/SiglumProject/busytex), expat 2.5.0 and fontconfig
 2.13.96, with Emscripten 3.1.43, and with the changes in `busytex-build/patch-snapshot.py` and `native/pgfmath.c`

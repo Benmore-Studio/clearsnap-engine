@@ -28,8 +28,8 @@ const post = (msg, transfer = []) => { if (editor) parent.postMessage(msg, edito
 const compiler = new SiglumCompiler({
   bundlesUrl: '/v5/bundles',
   // Brotli-compressed (8 MB instead of 31 MB); see deploy-texlive.sh.
-  wasmUrl: '/v4/busytex.wasm',
-  jsUrl: '/v4/busytex.js',
+  wasmUrl: '/v6/busytex.wasm',
+  jsUrl: '/v6/busytex.js',
   workerUrl: '/worker.js',
   // Any TeX Live 2025 package the bundles don't have is fetched when a document first needs it, from the static
   // mirror at /tl2025 on this same host (make-texlive.py), and cached in the browser.

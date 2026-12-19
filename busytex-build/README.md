@@ -18,7 +18,10 @@ source, natively on this Mac, so we control its build flags and, later, the engi
 - **A 4 MB C stack** (`STACK_SIZE=4194304`, upstream default 64 KB) lets LuaTeX build the LuaLaTeX format, which
   overflows the shipped binary's stack ("Stack overflow detected"); 45/45 coverage, same time as the shipped binary.
 
-## What `out/` is (2026-10-25): the build that ships at `/v4/`
+## What `out/` is (2026-10-25): the build that ships at `/v6/`
+
+Served at `/v4/` until 2026-12-19. `/v6/` is the same build with the build directory in its assert strings replaced
+by a neutral path of the same length (`strip-build-path.py`, run by `./build.sh link`); nothing else differs.
 
 `OPT=-O3 LINK_OPT=-O3 ./build.sh all`: the C compiled `-O3` (upstream `-Oz`), Binaryen's optimizer at link (upstream
 none), the 4 MB stack, snapshot points in pdfTeX, XeTeX and LuaTeX, and native pgfmath in pdfTeX and XeTeX

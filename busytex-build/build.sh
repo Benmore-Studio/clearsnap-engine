@@ -143,6 +143,8 @@ link() {
   rm -f build/wasm/busytex.js build/wasm/busytex.wasm
   EMCC_CFLAGS="-sSTACK_SIZE=$STACK_SIZE $LINK_OPT" $NICE make build/wasm/busytex.js CLEARSNAP_PATCH="$HERE/patch-snapshot.py" > "$LOGS/link.log" 2>&1
   cp build/wasm/busytex.js build/wasm/busytex.wasm "$OUT/"
+  # assert() strings carry the absolute path of this directory; make them neutral (same length, nothing moves).
+  python3 "$HERE/strip-build-path.py" "$OUT/busytex.wasm" "$HERE"
   brotli -f -q 11 -o "$OUT/busytex.wasm.br" "$OUT/busytex.wasm" 2>/dev/null || true
   stamp "linked with STACK_SIZE=$STACK_SIZE $LINK_OPT -> $OUT"
 }
